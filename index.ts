@@ -11,7 +11,6 @@
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { stream } from "@earendil-works/pi-ai";
-import { Text } from "@earendil-works/pi-tui";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -22,6 +21,7 @@ import {
 	shouldRecap,
 	turnSignature,
 } from "./lib/decide.mjs";
+import { buildRecapBox } from "./lib/box.mjs";
 
 const ENTRY_TYPE = "pi-recap";
 const COLOR_KEYS = new Set(["dim", "muted", "accent", "text"]);
@@ -187,7 +187,16 @@ export default function (pi: ExtensionAPI) {
 
 	pi.registerEntryRenderer(ENTRY_TYPE, (entry: any, _options: any, theme: any) => {
 		const text = String((entry?.data as any)?.text ?? "");
-		return new Text(theme.fg(RECAP_COLOR, `↳ ${text}`), 0, 0);
+		const dim = (value: string) => theme.fg(RECAP_COLOR, value);
+		return {
+			render(width: number): string[] {
+				const box = buildRecapBox(`↳ ${text}`, width);
+				if (box.compact) return box.body.map((line) => dim(line));
+				const top = `${dim(box.topLead ?? "")}${theme.fg("muted", box.label ?? "")}${dim(box.topRest ?? "")}`;
+				return [top, ...box.body.map((line) => dim(line)), dim(box.bottom ?? "")];
+			},
+			invalidate() {},
+		};
 	});
 
 	async function generateRecap(

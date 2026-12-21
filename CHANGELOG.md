@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0]
+
+- Draw the recap inside a rounded dashed box (label `Recap` in the top border,
+  `↳` before the text) with exact width math so the right border aligns.
+- Fall back to a plain `↳` line on very narrow widths.
+
 ## [0.3.1]
 
 - Use the theme's `dim` color for the recap row (same gray as the run summary)
