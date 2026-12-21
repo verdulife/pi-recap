@@ -1,0 +1,44 @@
+{
+  "name": "pi-recap",
+  "version": "0.1.0",
+  "description": "Automatic one-line session recap for the pi coding agent: after each turn that did real work, a 1-2 line summary of what you asked and what pi did, shown below the editor.",
+  "author": "verdulife",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "recap",
+    "session-summary",
+    "tui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verdulife/pi-recap.git"
+  },
+  "homepage": "https://github.com/verdulife/pi-recap#readme",
+  "bugs": {
+    "url": "https://github.com/verdulife/pi-recap/issues"
+  },
+  "files": [
+    "index.ts",
+    "lib",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}

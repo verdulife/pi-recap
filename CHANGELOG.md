@@ -1,0 +1,12 @@
+# Changelog
+
+## [0.1.0]
+
+- Initial release: automatic 1-2 line session recap below the editor after each
+  turn that did real work.
+- Trigger line: skips greetings/acknowledgements, short answers with no tool
+  calls, failed or aborted turns, and duplicate consecutive turns.
+- Uses the session model (`ctx.model`), one call per qualifying turn, 200 max
+  tokens, 20 second timeout, silent on failure.
+- Keeps the last 4 recaps visible; no shortcuts, no slash commands, no
+  configuration, no extra dependencies.

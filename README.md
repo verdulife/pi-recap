@@ -1,0 +1,84 @@
+# pi-recap
+
+Never scroll back to remember what you were doing.
+
+An extension for the [pi coding agent](https://github.com/badlogic/pi-mono) that
+writes a 1-2 line recap of the session after each turn that did real work, and
+shows it in a small panel below the editor. You see what you asked and what pi
+did without scrolling back through the transcript.
+
+```
+↳ Pediste revisar el paquete pi-recap. Lo revisé: conflicto de atajo y nombre
+  de sesión; recomendé no instalarlo. Siguiente: crear el proyecto propio.
+```
+
+## Install
+
+From git:
+
+```bash
+pi install git:github.com/verdulife/pi-recap@v0.1.0
+```
+
+From a local checkout:
+
+```bash
+pi install ./pi-recap
+```
+
+Restart pi (or run `/reload`). The panel appears after the first turn that
+deserves a recap.
+
+> The npm name `pi-recap` is already taken by another author's extension, so
+> this package is distributed from git or a local path. Do not run
+> `pi install npm:pi-recap` expecting this one.
+
+## How it works
+
+After every agent turn (`agent_end`), the extension reads the last user message,
+the assistant's answer and the tool-call count from the session branch, and
+decides whether the turn deserves a recap:
+
+| Situation | Recap |
+| --- | --- |
+| Prompt is a greeting or acknowledgement (`hola`, `gracias`, `ok`, `vale`, `sí`…) | skipped |
+| No tool calls and the answer is shorter than 200 characters | skipped |
+| Turn failed or was aborted | skipped |
+| Identical to the previous turn | skipped |
+| Everything else | generated |
+
+When it generates, it makes **one** call to the same model as the session
+(`ctx.model`), with `maxTokens: 200`, `temperature: 0` and a 20 second timeout.
+Failures are silent: nothing is shown and the turn is not retried.
+
+The prompt asks for 1-2 plain sentences, under 40 words, no markdown: the
+overall goal and current task first, then the one next action, in the language
+of your latest message.
+
+The last 4 recaps stay visible, newest at the bottom.
+
+## What it does not do
+
+- No shortcuts, no slash commands, no session-name changes.
+- No configuration files and no extra dependencies.
+- No separate model: it uses the session model.
+- Nothing is persisted; the panel is rebuilt each session.
+
+## Requirements
+
+- pi coding agent with the extension API (`ctx.ui.setWidget`, `agent_end`).
+- A configured model with valid credentials.
+
+## Development
+
+```bash
+npm test        # node --test tests/
+```
+
+- `index.ts` — Pi wiring: events, session reading, model call, widget.
+- `lib/decide.mjs` — pure trigger/prompt logic, unit-tested.
+- `tests/decide.test.mjs` — tests for the trigger line and the prompt shaping.
+
+## License
+
+MIT
