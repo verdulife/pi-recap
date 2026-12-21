@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.5]
+
+- Fix the bottom border width with the folded corner triangle.
+
 ## [0.4.4]
 
 - Replace the bottom-right corner with a bright folded-paper triangle (`◢`).
