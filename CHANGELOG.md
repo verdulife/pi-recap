@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0]
+
+- Add `/recap`: generate a recap of the current session now, bypassing the
+  trigger rules.
+- Add optional debug log behind `PI_RECAP_DEBUG=1`
+  (`$TMPDIR/pi-recap-debug.log`).
+
 ## [0.1.0]
 
 - Initial release: automatic 1-2 line session recap below the editor after each

@@ -63,9 +63,20 @@ of your latest message.
 
 The last 4 recaps stay visible, newest at the bottom.
 
+## Commands
+
+- `/recap` — generate a recap of the current session now, bypassing the trigger
+  rules. Useful to check that the panel works without waiting for a qualifying
+  turn.
+
+## Debugging
+
+Set `PI_RECAP_DEBUG=1` before starting pi to log decisions and results to
+`$TMPDIR/pi-recap-debug.log`.
+
 ## What it does not do
 
-- No shortcuts, no slash commands, no session-name changes.
+- No shortcuts, no session-name changes.
 - No configuration files and no extra dependencies.
 - No separate model: it uses the session model.
 - Nothing is persisted; the panel is rebuilt each session.
