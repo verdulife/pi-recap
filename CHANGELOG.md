@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.7]
+
+- Revert the bottom-right corner to the straight box corner `┘` (no diagonal
+  glyph connects centered borders).
+
 ## [0.4.6]
 
 - Use the box-drawing diagonal `╱` for the folded bottom-right corner so it

@@ -194,7 +194,7 @@ export default function (pi: ExtensionAPI) {
 				if (box.compact) return box.body.map((line) => dim(line));
 				const top = `${dim(box.topLead ?? "")}${theme.fg("muted", box.label ?? "")}${dim(box.topRest ?? "")}`;
 				const bottom = box.bottom ?? "";
-				const bottomLine = `${dim(bottom.slice(0, -1))}${theme.fg("text", bottom.slice(-1))}`;
+				const bottomLine = dim(bottom);
 				return [top, ...box.body.map((line) => dim(line)), bottomLine];
 			},
 			invalidate() {},
