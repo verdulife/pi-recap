@@ -154,7 +154,7 @@ function render(ctx: any, entries: RecapEntry[]): void {
 	ctx.ui.setWidget(WIDGET_KEY, lines, { placement: "belowEditor" });
 }
 
-async function requestRecap(model: any, auth: any, contextText: string): Promise<string> {
+async function requestRecap(model: any, auth: any, contextText: string, sessionId: string): Promise<string> {
 	let text = "";
 	const consume = (async () => {
 		const events = stream(
@@ -174,6 +174,7 @@ async function requestRecap(model: any, auth: any, contextText: string): Promise
 				headers: auth.headers ?? {},
 				maxTokens: MAX_TOKENS,
 				temperature: 0,
+				sessionId,
 			},
 		);
 		for await (const event of events as any) {
@@ -216,7 +217,7 @@ async function generateRecap(ctx: any, state: SessionState, turn: Turn, history:
 		return false;
 	}
 
-	const text = await requestRecap(model, auth, buildContextText(history, turn));
+	const text = await requestRecap(model, auth, buildContextText(history, turn), sid(ctx));
 	const cleaned = cleanRecap(text);
 	if (!cleaned) {
 		debug(`empty recap from ${model.id}`);

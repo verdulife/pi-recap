@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1]
+
+- Fix: pass the session id to `stream()` so providers that require a session
+  header (e.g. opencode-go's `x-opencode-session`) accept the recap request.
+
 ## [0.2.0]
 
 - Add `/recap`: generate a recap of the current session now, bypassing the
