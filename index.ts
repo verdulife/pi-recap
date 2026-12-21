@@ -24,6 +24,8 @@ import {
 } from "./lib/decide.mjs";
 
 const ENTRY_TYPE = "pi-recap";
+const COLOR_KEYS = new Set(["dim", "muted", "accent", "text"]);
+const RECAP_COLOR = COLOR_KEYS.has(process.env.PI_RECAP_COLOR ?? "") ? (process.env.PI_RECAP_COLOR as string) : "dim";
 const MAX_TOKENS = 200;
 const TIMEOUT_MS = 20_000;
 
@@ -185,7 +187,7 @@ export default function (pi: ExtensionAPI) {
 
 	pi.registerEntryRenderer(ENTRY_TYPE, (entry: any, _options: any, theme: any) => {
 		const text = String((entry?.data as any)?.text ?? "");
-		return new Text(theme.fg("accent", `↳ ${text}`), 0, 0);
+		return new Text(theme.fg(RECAP_COLOR, `↳ ${text}`), 0, 0);
 	});
 
 	async function generateRecap(

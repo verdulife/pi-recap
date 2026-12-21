@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.1]
+
+- Use the theme's `dim` color for the recap row (same gray as the run summary)
+  instead of `accent`. Override with `PI_RECAP_COLOR=dim|muted|accent|text`.
+
 ## [0.3.0]
 
 - Render the recap inline in the chat transcript (custom entry + entry
