@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.4]
+
+- Replace the bottom-right corner with a bright folded-paper triangle (`◢`).
+
 ## [0.4.3]
 
 - Square corners for the recap box.
