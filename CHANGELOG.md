@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.9]
+
+- Straight corners everywhere except the bottom-right one, which stays rounded.
+
 ## [0.4.8]
 
 - Rounded corners for the recap box.
