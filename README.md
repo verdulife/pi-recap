@@ -14,7 +14,13 @@ did without scrolling back through the transcript.
 
 ## Install
 
-From git:
+In Gentle Shell:
+
+```bash
+gentle-shell install git:github.com/verdulife/pi-recap@v0.1.0
+```
+
+Or with pi directly:
 
 ```bash
 pi install git:github.com/verdulife/pi-recap@v0.1.0
@@ -23,7 +29,7 @@ pi install git:github.com/verdulife/pi-recap@v0.1.0
 From a local checkout:
 
 ```bash
-pi install ./pi-recap
+gentle-shell install ./pi-recap
 ```
 
 Restart pi (or run `/reload`). The panel appears after the first turn that
