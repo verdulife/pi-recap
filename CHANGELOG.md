@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.3]
+
+- Square corners for the recap box.
+
 ## [0.4.2]
 
 - Use a solid line for the recap box borders instead of dashes.
