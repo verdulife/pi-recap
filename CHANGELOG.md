@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.6]
+
+- Use the box-drawing diagonal `╱` for the folded bottom-right corner so it
+  connects the bottom and right borders.
+
 ## [0.4.5]
 
 - Fix the bottom border width with the folded corner triangle.

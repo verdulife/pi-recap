@@ -1,6 +1,6 @@
 {
   "name": "pi-recap",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Automatic one-line session recap for the pi coding agent: after each turn that did real work, a 1-2 line summary of what you asked and what pi did, shown as its own row in the chat transcript.",
   "author": "verdulife",
   "license": "MIT",
