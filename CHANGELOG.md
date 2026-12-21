@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1]
+
+- Indent wrapped recap lines under the `↳` arrow so they line up.
+
 ## [0.4.0]
 
 - Draw the recap inside a rounded dashed box (label `Recap` in the top border,
