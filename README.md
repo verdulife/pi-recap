@@ -11,10 +11,7 @@ writes a 1-2 line recap of the session after each turn that did real work, and
 adds it to the chat transcript inside a bordered box (right below the run
 summary line). You see what you asked and what pi did without scrolling back.
 
-```
-↳ Pediste revisar el paquete pi-recap. Lo revisé: conflicto de atajo y nombre
-  de sesión; recomendé no instalarlo. Siguiente: crear el proyecto propio.
-```
+![pi-recap: a Recap box right below the run summary line](docs/recap.png)
 
 ## Install
 
