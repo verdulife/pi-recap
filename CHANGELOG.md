@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.8]
+
+- Rounded corners for the recap box.
+
 ## [0.4.7]
 
 - Revert the bottom-right corner to the straight box corner `┘` (no diagonal
