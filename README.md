@@ -4,8 +4,8 @@ Never scroll back to remember what you were doing.
 
 An extension for the [pi coding agent](https://github.com/badlogic/pi-mono) that
 writes a 1-2 line recap of the session after each turn that did real work, and
-adds it to the chat transcript inside a rounded dashed box (right below the
-run summary line). You see what you asked and what pi did without scrolling back.
+adds it to the chat transcript inside a bordered box (right below the run
+summary line). You see what you asked and what pi did without scrolling back.
 
 ```
 ↳ Pediste revisar el paquete pi-recap. Lo revisé: conflicto de atajo y nombre
@@ -17,13 +17,13 @@ run summary line). You see what you asked and what pi did without scrolling back
 In Gentle Shell:
 
 ```bash
-gentle-shell install git:github.com/verdulife/pi-recap@v0.1.0
+gentle-shell install git:github.com/verdulife/pi-recap@v0.4.9
 ```
 
 Or with pi directly:
 
 ```bash
-pi install git:github.com/verdulife/pi-recap@v0.1.0
+pi install git:github.com/verdulife/pi-recap@v0.4.9
 ```
 
 From a local checkout:
@@ -67,7 +67,7 @@ transcript and does not enter the model context.
 ## Commands
 
 - `/recap` — generate a recap of the current session now, bypassing the trigger
-  rules. Useful to check that the panel works without waiting for a qualifying
+  rules. Useful to check that the recap row works without waiting for a qualifying
   turn.
 
 ## Debugging
@@ -80,7 +80,7 @@ Set `PI_RECAP_DEBUG=1` before starting pi to log decisions and results to
 - No shortcuts, no session-name changes.
 - No configuration files and no extra dependencies.
 - No separate model: it uses the session model.
-- Nothing is persisted; the panel is rebuilt each session.
+- Recaps are persisted as custom session entries: TUI-only, never sent to the model.
 
 ## Requirements
 
