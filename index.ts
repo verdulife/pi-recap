@@ -2,15 +2,16 @@
  * pi-recap — automatic one-line session recap for the pi coding agent.
  *
  * After each turn that did real work, one small call to the session model
- * produces a 1-2 line recap of what you asked and what pi did, rendered in
- * a widget below the editor. Greetings, small talk, failed turns and
- * repeated turns are skipped.
+ * produces a 1-2 line recap of what you asked and what pi did, rendered as
+ * its own row in the chat transcript (right below the run summary). Greetings,
+ * small talk, failed turns and repeated turns are skipped.
  *
  * No shortcuts, no session-name changes, no extra dependencies.
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { stream } from "@earendil-works/pi-ai";
+import { Text } from "@earendil-works/pi-tui";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -22,11 +23,9 @@ import {
 	turnSignature,
 } from "./lib/decide.mjs";
 
-const WIDGET_KEY = "pi-recap";
-const MAX_ENTRIES = 4;
+const ENTRY_TYPE = "pi-recap";
 const MAX_TOKENS = 200;
 const TIMEOUT_MS = 20_000;
-const LINE_WIDTH = 78;
 
 const DEBUG = !!process.env.PI_RECAP_DEBUG;
 const DEBUG_LOG = path.join(os.tmpdir(), "pi-recap-debug.log");
@@ -48,8 +47,7 @@ type Turn = {
 	aborted?: boolean;
 };
 
-type RecapEntry = { text: string; ts: number };
-type SessionState = { entries: RecapEntry[]; lastSignature?: string };
+type SessionState = { lastSignature?: string };
 
 function sid(ctx: any): string {
 	return ctx.sessionManager.getSessionId();
@@ -124,37 +122,12 @@ function readTurn(ctx: any): { turn: Turn; history: string[] } {
 	};
 }
 
-function wrap(text: string, width: number): string[] {
-	const words = text.split(/\s+/).filter(Boolean);
-	const lines: string[] = [];
-	let line = "";
-	for (const word of words) {
-		if (!line) {
-			line = word;
-			continue;
-		}
-		if (line.length + 1 + word.length <= width) {
-			line += ` ${word}`;
-		} else {
-			lines.push(line);
-			line = word;
-		}
-	}
-	if (line) lines.push(line);
-	return lines;
-}
-
-function render(ctx: any, entries: RecapEntry[]): void {
-	if (!ctx.hasUI) return;
-	const lines: string[] = [];
-	for (const entry of entries.slice(-MAX_ENTRIES)) {
-		lines.push(...wrap(`↳ ${entry.text}`, LINE_WIDTH));
-	}
-	debug(`render ${lines.length} line(s)`);
-	ctx.ui.setWidget(WIDGET_KEY, lines, { placement: "belowEditor" });
-}
-
-async function requestRecap(model: any, auth: any, contextText: string, sessionId: string): Promise<string> {
+async function requestRecap(
+	model: any,
+	auth: any,
+	contextText: string,
+	sessionId: string,
+): Promise<string> {
 	let text = "";
 	const consume = (async () => {
 		const events = stream(
@@ -198,57 +171,61 @@ async function requestRecap(model: any, auth: any, contextText: string, sessionI
 	}
 }
 
-async function generateRecap(ctx: any, state: SessionState, turn: Turn, history: string[]): Promise<boolean> {
-	const model = ctx.model;
-	if (!model) {
-		debug("no session model");
-		return false;
-	}
-
-	let auth: any;
-	try {
-		auth = await ctx.modelRegistry.getApiKeyAndHeaders(model);
-	} catch (error) {
-		debug(`auth lookup failed: ${String(error)}`);
-		return false;
-	}
-	if (!auth?.ok || !auth.apiKey) {
-		debug(`auth not ok for ${model.id}`);
-		return false;
-	}
-
-	const text = await requestRecap(model, auth, buildContextText(history, turn), sid(ctx));
-	const cleaned = cleanRecap(text);
-	if (!cleaned) {
-		debug(`empty recap from ${model.id}`);
-		return false;
-	}
-	debug(`recap from ${model.id}: ${cleaned}`);
-
-	state.entries.push({ text: cleaned, ts: Date.now() });
-	if (state.entries.length > MAX_ENTRIES) {
-		state.entries.splice(0, state.entries.length - MAX_ENTRIES);
-	}
-	render(ctx, state.entries);
-	return true;
-}
-
 export default function (pi: ExtensionAPI) {
 	const sessions = new Map<string, SessionState>();
 
 	const stateFor = (id: string): SessionState => {
 		let state = sessions.get(id);
 		if (!state) {
-			state = { entries: [] };
+			state = {};
 			sessions.set(id, state);
 		}
 		return state;
 	};
 
+	pi.registerEntryRenderer(ENTRY_TYPE, (entry: any, _options: any, theme: any) => {
+		const text = String((entry?.data as any)?.text ?? "");
+		return new Text(theme.fg("accent", `↳ ${text}`), 0, 0);
+	});
+
+	async function generateRecap(
+		ctx: any,
+		state: SessionState,
+		turn: Turn,
+		history: string[],
+	): Promise<boolean> {
+		const model = ctx.model;
+		if (!model) {
+			debug("no session model");
+			return false;
+		}
+
+		let auth: any;
+		try {
+			auth = await ctx.modelRegistry.getApiKeyAndHeaders(model);
+		} catch (error) {
+			debug(`auth lookup failed: ${String(error)}`);
+			return false;
+		}
+		if (!auth?.ok || !auth.apiKey) {
+			debug(`auth not ok for ${model.id}`);
+			return false;
+		}
+
+		const text = await requestRecap(model, auth, buildContextText(history, turn), sid(ctx));
+		const cleaned = cleanRecap(text);
+		if (!cleaned) {
+			debug(`empty recap from ${model.id}`);
+			return false;
+		}
+		debug(`recap from ${model.id}: ${cleaned}`);
+
+		pi.appendEntry(ENTRY_TYPE, { text: cleaned, ts: Date.now() });
+		return true;
+	}
+
 	pi.on("session_start", (_event, ctx) => {
-		const id = sid(ctx);
-		sessions.set(id, { entries: [] });
-		if (ctx.hasUI) ctx.ui.setWidget(WIDGET_KEY, undefined);
+		sessions.set(sid(ctx), {});
 	});
 
 	pi.on("session_shutdown", (_event, ctx) => {
@@ -260,7 +237,9 @@ export default function (pi: ExtensionAPI) {
 		const state = stateFor(sid(ctx));
 		const { turn, history } = readTurn(ctx);
 		const decision = shouldRecap(turn, state.lastSignature);
-		debug(`agent_end: ${decision.generate ? "generate" : "skip"} (${decision.reason}) tools=${turn.toolCallCount} answer=${turn.assistantText.length}`);
+		debug(
+			`agent_end: ${decision.generate ? "generate" : "skip"} (${decision.reason}) tools=${turn.toolCallCount} answer=${turn.assistantText.length}`,
+		);
 		if (!decision.generate) return;
 		state.lastSignature = turnSignature(turn);
 		void generateRecap(ctx, state, turn, history);

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0]
+
+- Render the recap inline in the chat transcript (custom entry + entry
+  renderer, accent color, full transcript width) instead of a widget below the
+  editor.
+- Recaps persist with the session and never enter the model context.
+
 ## [0.2.1]
 
 - Fix: pass the session id to `stream()` so providers that require a session

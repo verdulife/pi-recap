@@ -4,8 +4,8 @@ Never scroll back to remember what you were doing.
 
 An extension for the [pi coding agent](https://github.com/badlogic/pi-mono) that
 writes a 1-2 line recap of the session after each turn that did real work, and
-shows it in a small panel below the editor. You see what you asked and what pi
-did without scrolling back through the transcript.
+adds it to the chat transcript as its own row (right below the run summary
+line). You see what you asked and what pi did without scrolling back.
 
 ```
 ↳ Pediste revisar el paquete pi-recap. Lo revisé: conflicto de atajo y nombre
@@ -32,8 +32,8 @@ From a local checkout:
 gentle-shell install ./pi-recap
 ```
 
-Restart pi (or run `/reload`). The panel appears after the first turn that
-deserves a recap.
+Restart pi (or run `/reload`). The recap row appears in the transcript after
+the first turn that deserves a recap.
 
 > The npm name `pi-recap` is already taken by another author's extension, so
 > this package is distributed from git or a local path. Do not run
@@ -61,7 +61,8 @@ The prompt asks for 1-2 plain sentences, under 40 words, no markdown: the
 overall goal and current task first, then the one next action, in the language
 of your latest message.
 
-The last 4 recaps stay visible, newest at the bottom.
+Each recap is appended to the session as a custom entry, so it stays in the
+transcript and does not enter the model context.
 
 ## Commands
 
