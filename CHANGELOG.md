@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.2]
+
+- Use a solid line for the recap box borders instead of dashes.
+
 ## [0.4.1]
 
 - Indent wrapped recap lines under the `↳` arrow so they line up.
